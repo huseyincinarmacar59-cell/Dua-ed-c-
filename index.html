@@ -85,7 +85,7 @@ details{margin-top:14px;border-top:1px solid #e2d8c3}summary{min-height:46px;dis
   <h2>2. Kime dua edelim?</h2><div class="cip kay_" id="kim" role="group" aria-label="Kime"></div>
   <div class="cip" id="cins" role="group" aria-label="Arapça dua için"><button type="button" data-c="m">Erkek</button><button type="button" data-c="f">Kadın</button></div>
   <details><summary>İsim ekle</summary><input id="ad" maxlength="40" autocomplete="off" placeholder="İsmini yaz" aria-label="İsmi">
-  <p class="kucuk">Ayetleri Mişari Raşid el-Afasi okur (Al Quran Cloud). Diğer Arapça dualar bu uygulama için yazıldı, telefonun Arapça sesiyle okunur. Niyet eden sensin.</p></details>
+  <p class="kucuk">Ayetleri Mişari Raşid el-Afasi okur (Al Quran Cloud). Diğer Arapça dualar bu uygulama için yazıldı, yapay bir Arapça sesle kaydedildi. Niyet eden sensin.</p></details>
   <div id="uyari" role="alert" hidden></div></div>
   <div class="alti"><button class="ana" id="basla">Duaya başla</button></div></div>
 </section>
@@ -208,7 +208,6 @@ function kur(S){const a=anla(S),z=ZAMIR[a.c],dol=s=>s.replace(/\{(\w+)\}/g,(_,k)
  l.push({ar:'آمِينَ',tr:'Âmin.',k:'',ses:'tts',amin:1});
  FT.forEach((t,i)=>l.push({ar:AYET.fatiha[i].ar,s:AYET.fatiha[i].s,ok:FO[i],tr:t,k:'Fâtiha '+(i+1),fat:1}));return{l,a}}
 
-const OKUYUS={r:.82,p:.85};
 
 /* saklama */
 const oku=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch{return v}},yaz=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
@@ -299,11 +298,12 @@ function kontrol(){const m=sade(S.dert);
  if(/intihar|olmek isti|canima kiy|yasamak istemi|kendimi oldur|kendime zarar/.test(m))return'Yazdığın şey çok ağır, bunu tek başına taşıma. Şu an tehlikedeysen <a href="tel:112">112</a>\'yi ara. Güvendiğin birini hemen yanına çağır ya da ona telefon et. Dua beklesin, önce sen.';
  if(/gebersin|olsun gitsin|belasini ver|kahrol|kahret|beddua|surunsun|olmesini isti|cezasini cek/.test(m))return'Burada beddua edilmez. İstersen o kişinin ıslahı, senin de içinin rahatlaması için dua edelim. Niyetini öyle yaz.';
  return''}
-let adim=[],son_=null,no=0,sayac=0,jeton=0,bekle=false,soz=null,uyku=null;
-const ses_=new Audio();ses_.preload='auto';let onden=null,sesHata=0;const url=n=>`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${n}.mp3`;
-const kes=()=>{jeton++;clearTimeout(sayac);ses_.onplaying=ses_.onended=ses_.onerror=ses_.onloadedmetadata=null;ses_.pause();try{speechSynthesis.cancel()}catch{}if(sahne)sahne.kon=0};
+let adim=[],son_=null,no=0,sayac=0,jeton=0,bekle=false,uyku=null;
+/* cümle kaydının dosya adı: metnin FNV-1a özeti */
+const ozet=t=>{let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(16).padStart(8,'0')},parca=q=>q.s||[[ozet(q.ar),0]];
+const ses_=new Audio();ses_.preload='auto';let onden=null,sesHata=0;const url=n=>typeof n==='string'?`ses/${n}.mp3`:`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${n}.mp3`;
+const kes=()=>{jeton++;clearTimeout(sayac);ses_.onplaying=ses_.onended=ses_.onerror=ses_.onloadedmetadata=null;ses_.pause();if(sahne)sahne.kon=0};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const arSes=()=>{try{const v=speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang));return v.find(v=>/maged|majed|tarik|male/i.test(v.name)&&!/female/i.test(v.name))||v[0]}catch{}};
 const sureHesap=a=>2200+a.tr.length*62+(a.ok?a.ok.length*45:a.ar?a.ar.length*22:0);
 function oynat(){kes();const a=adim[no],y=$('#yazi'),j=jeton;$('#dur').textContent=bekle?'Devam et':'Duraklat';
  y.classList.add('g');setTimeout(()=>{if(j!==jeton)return;y.innerHTML=(a.ar?`<p class="arap ${a.ar.length>110?'uzun':''}" lang="ar">${a.ar}</p>${a.ok?`<p class="oku">${a.ok}</p>`:''}`:'')+`<p class="tr">${esc(a.tr)}</p>`+(a.k?`<p class="kay">${a.k}</p>`:'');y.scrollTop=0;y.classList.remove('g')},AZ?0:260);
@@ -312,21 +312,16 @@ function oynat(){kes();const a=adim[no],y=$('#yazi'),j=jeton;$('#dur').textConte
  const bit=ek=>{if(j!==jeton)return;sahne.kon=0;clearTimeout(sayac);sayac=setTimeout(()=>{if(j===jeton)sonraki()},ek)};
  const sz=sureHesap(a);
  if(!ses){sahne.kon=1;bit(sz);return}
- if(a.s){let i=0;const cal=()=>{const[n,bas]=a.s[i];let basladi=0;clearTimeout(sayac);
+ {const P=parca(a);let i=0;const cal=()=>{const[n,bas]=P[i];let basladi=0;clearTimeout(sayac);
    ses_.src=url(n)+(bas?'#t='+bas:'');ses_.onloadedmetadata=()=>{if(bas&&ses_.duration<bas+.8)ses_.currentTime=0;else if(bas&&ses_.currentTime<bas-.3)try{ses_.currentTime=bas}catch{}};
    ses_.onplaying=()=>{if(j!==jeton)return;basladi=1;sesHata=0;sahne.kon=1;clearTimeout(sayac);sayac=setTimeout(()=>bit(0),60000)};
-   ses_.onended=()=>{if(j!==jeton)return;if(++i<a.s.length)cal();else bit(350)};
-   const yok=()=>{if(j!==jeton||basladi)return;basladi=1;sesHata++;ses_.onplaying=null;ses_.pause();if(!$('#yazi .hata'))$('#yazi').insertAdjacentHTML('beforeend','<p class="kay hata">Hafız sesi yüklenemedi, internetini kontrol et.</p>');bit(sz)};
+   ses_.onended=()=>{if(j!==jeton)return;if(++i<P.length)cal();else bit(a.amin?1800:a.s?350:500)};
+   const yok=()=>{if(j!==jeton||basladi)return;basladi=1;sesHata++;ses_.onplaying=null;ses_.pause();if(!$('#yazi .hata'))$('#yazi').insertAdjacentHTML('beforeend','<p class="kay hata">Ses yüklenemedi, internetini kontrol et.</p>');bit(sz)};
    ses_.onerror=yok;sayac=setTimeout(yok,sesHata?3000:8000);ses_.play().catch(e=>{if(e.name!=='AbortError')yok()});
-   const sr=a.s[i+1]||adim.slice(no+1).find(q=>q.s)?.s[0];if(sr&&!sesHata){onden=new Audio();onden.preload='auto';onden.src=url(sr[0])}};cal();return}
- if(window.speechSynthesis){const u=soz=new SpeechSynthesisUtterance(a.ar),v=arSes();u.lang=v?.lang||'ar-SA';if(v)u.voice=v;u.rate=OKUYUS.r;u.pitch=OKUYUS.p;
-  let basladi=0;const t0=performance.now();u.onstart=()=>{basladi=1;if(j===jeton)sahne.kon=1};
-  u.onend=()=>{const g=performance.now()-t0,en=a.amin?2600:Math.min(sz,1500+a.tr.length*38);bit(Math.max(250,en-g))};u.onerror=()=>bit(sz);
-  speechSynthesis.speak(u);sayac=setTimeout(()=>{if(!basladi)bit(Math.max(0,sz-2500));else sayac=setTimeout(()=>bit(0),sz*3)},2500)}
- else bit(sz)}
+   const sr=P[i+1]||adim[no+1]&&parca(adim[no+1])[0];if(sr&&!sesHata){onden=new Audio();onden.preload='auto';onden.src=url(sr[0])}};cal()}}
 function sonraki(){if(no<adim.length-1){no++;oynat()}else bitir()}
 $('#basla').onclick=()=>{const u=kontrol();if(u){$('#uyari').innerHTML=u;$('#uyari').hidden=false;$('#uyari').scrollIntoView({block:'center'});return}
- document.activeElement?.blur();son_=kur(S);adim=son_.l;no=0;bekle=false;sesHata=0;git('dua');oynat();if(ses)try{const b=new SpeechSynthesisUtterance(' ');b.volume=0;speechSynthesis.speak(b)}catch{}navigator.wakeLock?.request('screen').then(w=>uyku=w).catch(()=>{})};
+ document.activeElement?.blur();son_=kur(S);adim=son_.l;no=0;bekle=false;sesHata=0;git('dua');oynat();navigator.wakeLock?.request('screen').then(w=>uyku=w).catch(()=>{})};
 $('#dur').onclick=()=>{bekle=!bekle;oynat()};
 $('#ileri').onclick=()=>{bekle=false;sonraki()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.ek==='dua'&&!bekle){bekle=true;oynat()}});
@@ -362,5 +357,4 @@ $('#defterBtn').onclick=()=>{listele();git('defter')};
 /* yeni sürümde yazılanları koru */
 const ac=d=>{if(!d?.S)return;S={...S,...d.S};if(!NE[S.ne])S.ne='genel';$('#ad').value=S.ad;$('#dert').value=S.dert;S.ek='giris';cipler()};
 const hot=self.claude?.hot;hot?.snapshot(()=>({S}));hot?.ready?hot.ready(ac):ac(hot?.data);
-try{speechSynthesis.getVoices()}catch{}
 }</script></body></html>
