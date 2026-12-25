@@ -21,7 +21,7 @@ h1,h2{font:600 34px/1.08 Spectral,Georgia,serif;letter-spacing:-.015em;margin:0}
 p{margin:0}[hidden]{display:none!important}
 .ek{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
 .ek.ac{opacity:1;visibility:visible}
-.sv{position:absolute;inset:0;overflow:hidden}.sv svg{width:100%;height:100%;overflow:visible;display:block}
+.sv{position:absolute;inset:0;overflow:hidden}.sv svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block;will-change:transform}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* giriş */
 #giris{display:flex;flex-direction:column;background:#0f2c3b}
@@ -34,7 +34,7 @@ p{margin:0}[hidden]{display:none!important}
 .panel .ana{background:#0f5363;color:#fff;min-height:56px;font-size:18px}
 .panel .kucuk{color:#4d5661}
 /* ortak düğmeler */
-.yuv{min-width:44px;height:44px;padding:0 15px!important;border-radius:22px!important;background:rgba(8,16,26,.86)!important;color:#fff;font-weight:600;font-size:15px}
+.yuv{border:1px solid rgba(255,255,255,.28)!important;min-width:44px;height:44px;padding:0 15px!important;border-radius:22px!important;background:rgba(8,16,26,.86)!important;color:#fff;font-weight:600;font-size:15px}
 .ana{width:100%;min-height:52px;border-radius:16px;background:var(--acc);color:#2a1c05;font-weight:700;font-size:17px;display:grid;place-items:center;text-decoration:none}
 .iki{width:100%;min-height:48px;border-radius:14px;background:rgba(255,255,255,.13);font-weight:600;display:grid;place-items:center;text-decoration:none}
 .ust{position:absolute;z-index:3;left:14px;right:14px;top:calc(12px + env(safe-area-inset-top));display:flex;justify-content:space-between}
@@ -47,17 +47,16 @@ p{margin:0}[hidden]{display:none!important}
 input,textarea{display:block;width:100%;border:2px solid #0f5363;background:#fff;color:#1c2530;border-radius:14px;padding:12px 14px;font-size:17px;line-height:1.4;resize:none}
 ::placeholder{color:#626a73;opacity:1}
 #anladim{margin:8px 0 0;font-size:15px;font-weight:600;color:#0f5363}
-#cins{margin-top:8px}
 details{margin-top:14px;border-top:1px solid #e2d8c3}summary{min-height:46px;display:flex;align-items:center;font-weight:600;color:#0f5363;cursor:pointer}summary::-webkit-details-marker{display:none}summary::after{content:'+';margin-left:auto;font-size:22px}details[open] summary::after{content:'\2212'}
 #uyari{margin:14px 0 6px;padding:14px;border-radius:14px;background:#fde3c8;color:#33250b}
 #uyari a{color:inherit;font-weight:700}
 .kucuk{font-size:13px;color:var(--soft);margin-top:12px}
 @media(max-height:700px){.panel h1{font-size:26px}.panel h2{margin-top:12px}.ic{padding-top:16px}}
-@media(min-width:900px){#giris{flex-direction:row}.panel{flex:0 0 480px;max-height:none;margin:0;border-radius:0;justify-content:center}.ic{margin:0}}
+
 /* dua */
-.alt{position:absolute;z-index:2;inset:auto 0 0;height:52%;padding:40px 20px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;background:linear-gradient(transparent,rgba(6,12,19,.9) 22%,rgba(6,12,19,.97));text-align:center}
+.alt{position:absolute;z-index:2;inset:auto 0 0;height:57%;padding:40px 18px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;background:linear-gradient(transparent,rgba(6,12,19,.93) 15%,rgba(6,12,19,.97));text-align:center}
 #yazi{flex:1;overflow-y:auto;display:grid;align-content:safe center;gap:8px;max-width:640px;width:100%;margin:auto;min-height:0;transition:opacity .28s}
-#yazi.g{opacity:0}
+#yazi.g{opacity:0}.kap{display:grid;gap:8px}
 .arap{font:25px/1.85 "Amiri Quran",Amiri,serif;direction:rtl;color:var(--acc)}
 .arap.uzun{font-size:21px}
 .oku{font-style:italic;color:var(--soft);font-size:15px;line-height:1.4}
@@ -66,9 +65,20 @@ details{margin-top:14px;border-top:1px solid #e2d8c3}summary{min-height:46px;dis
 .kum{display:flex;gap:10px;max-width:480px;width:100%;margin:12px auto 0}.kum button{flex:1}
 .cub{height:3px;border-radius:2px;background:rgba(255,255,255,.18);max-width:480px;width:100%;margin:12px auto 0;overflow:hidden}
 .cub i{display:block;height:100%;background:var(--acc);width:0;transition:width .5s}
-@media(max-height:760px){.alt{height:55%;padding-top:34px}.arap{font-size:23px;line-height:1.8}.arap.uzun{font-size:19px}.oku{font-size:14px;line-height:1.4}.tr{font-size:18px}#yazi{gap:5px}.kum{margin-top:9px}}
+@media(max-height:760px){.alt{height:59%;padding-top:32px}.arap{font-size:23px;line-height:1.8}.arap.uzun{font-size:19px}.oku{font-size:14px;line-height:1.4}.tr{font-size:18px}.kap{gap:5px}.kum{margin-top:9px}}
+.dua{font:600 17px/1.4 system-ui,sans-serif;color:#0b1c2b;background:var(--acc);border-radius:14px;padding:9px 14px;margin:4px auto 0;max-width:560px}
+@media(max-height:760px){.dua{font-size:15px;padding:7px 12px}}
+@media(hover:hover) and (pointer:fine){.kay_{flex-wrap:wrap;overflow:visible;margin:0;padding:0}.cip button:hover{border-color:#0f5363}.iki:hover{background:rgba(255,255,255,.22)}.ana:hover{filter:brightness(1.1)}}
+@media(min-width:900px),(orientation:landscape) and (min-width:640px){
+#giris{flex-direction:row}.ustsahne{min-height:0}.panel{flex:0 0 clamp(330px,42%,600px);max-height:none;margin:0;border-radius:0;justify-content:center}.ic{padding-top:20px}
+.kay_{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+#sahne .sv{right:clamp(330px,46%,820px)}
+.alt{inset:0 0 0 auto;width:clamp(330px,46%,820px);height:100%;padding:74px clamp(20px,3vw,56px) 24px;background:#08121c}
+.arap{font-size:clamp(23px,2.5vw,44px)}.arap.uzun{font-size:clamp(19px,2vw,34px)}.oku{font-size:clamp(14px,1.2vw,20px)}.tr{font-size:clamp(17px,1.65vw,29px)}.dua{font-size:clamp(15px,1.25vw,21px)}.kap{gap:clamp(5px,1.4vh,16px)}
+}
+@media(orientation:landscape) and (max-height:480px){.alt{padding:60px 18px 12px}.kum{margin-top:8px}.kum .iki{min-height:44px}.arap,.arap.uzun{font-size:19px;line-height:1.7}.oku{display:none}.tr{font-size:15px}.dua{font-size:14px}}
 /* kart ve defter */
-.orta{position:absolute;z-index:2;inset:0;overflow-y:auto;padding:calc(68px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));background:rgba(6,12,19,.82)}
+.orta{position:absolute;z-index:2;inset:0;overflow-y:auto;padding:calc(68px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));background:rgba(6,12,19,.94)}
 .orta>div{max-width:400px;margin:auto;display:grid;gap:12px}
 #resim{width:100%;max-height:56vh;object-fit:contain;border-radius:18px;-webkit-touch-callout:default}
 #defter li{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14)}
@@ -83,9 +93,8 @@ details{margin-top:14px;border-top:1px solid #e2d8c3}summary{min-height:46px;dis
   <p id="anladim" aria-live="polite" hidden></p>
   <div class="cip kay_" id="ne" role="group" aria-label="Ya da konu seç" style="margin-top:10px"></div>
   <h2>2. Kime dua edelim?</h2><div class="cip kay_" id="kim" role="group" aria-label="Kime"></div>
-  <div class="cip" id="cins" role="group" aria-label="Arapça dua için"><button type="button" data-c="m">Erkek</button><button type="button" data-c="f">Kadın</button></div>
   <details><summary>İsim ekle</summary><input id="ad" maxlength="40" autocomplete="off" placeholder="İsmini yaz" aria-label="İsmi">
-  <p class="kucuk">Ayetleri Mişari Raşid el-Afasi okur (Al Quran Cloud). Diğer Arapça dualar bu uygulama için yazıldı, yapay bir Arapça sesle kaydedildi. Niyet eden sensin.</p></details>
+  <p class="kucuk">Ayetleri Mişari Raşid el-Afasi okur (Al Quran Cloud). Altta akan Türkçe dualar bu uygulama için yazıldı. Niyet eden sensin.</p></details>
   <div id="uyari" role="alert" hidden></div></div>
   <div class="alti"><button class="ana" id="basla">Duaya başla</button></div></div>
 </section>
@@ -97,23 +106,20 @@ details{margin-top:14px;border-top:1px solid #e2d8c3}summary{min-height:46px;dis
 <section class="ek" id="kart"><div class="ust"><button class="yuv" data-ev>Ana sayfa</button></div>
  <div class="orta"><div><h2>Allah kabul etsin</h2><img id="resim" alt="Dua kartı">
  <button class="ana" id="paylas">Kartı paylaş</button><a class="b iki" id="wa" target="_blank" rel="noopener">WhatsApp'tan yazı olarak gönder</a>
- <button class="iki" id="kopya">Yazıyı kopyala</button><p class="kucuk" id="kartN">Resmi kaydetmek için üstüne basılı tut.</p></div></div>
+ <a class="b iki" id="indir" download="dua-karti.png" hidden>Resmi indir</a><button class="iki" id="kopya">Yazıyı kopyala</button><p class="kucuk" id="kartN">Resmi kaydetmek için üstüne basılı tut.</p></div></div>
 </section>
 <section class="ek" id="defter"><div class="ust"><button class="yuv" data-ev>Ana sayfa</button></div>
- <div class="orta"><div><h2>Dua defterim</h2><p class="kucuk">Yalnızca bu telefonda durur.</p><ul id="liste"></ul></div></div>
+ <div class="orta"><div><h2>Dua defterim</h2><p class="kucuk">Yalnızca bu cihazda durur.</p><ul id="liste"></ul></div></div>
 </section>
 </main>
 <script>{
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
-const AYET={"besmele":{"ar":"بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","s":[[1,0]]},"hamd":{"ar":"ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ","s":[[2,0]]},"fatiha":[{"ar":"بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","s":[[1,0]]},{"ar":"ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ","s":[[2,0]]},{"ar":"ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","s":[[3,0]]},{"ar":"مَٰلِكِ يَوۡمِ ٱلدِّينِ","s":[[4,0]]},{"ar":"إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ","s":[[5,0]]},{"ar":"ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ","s":[[6,0]]},{"ar":"صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ","s":[[7,0]]}],"sifa":{"ar":"وَإِذَا مَرِضۡتُ فَهُوَ يَشۡفِينِ","s":[[3012,0]]},"bereket":{"ar":"وَٱرۡزُقۡنَا وَأَنتَ خَيۡرُ ٱلرَّـٰزِقِينَ","s":[[783,27.88]]},"sinav":{"ar":"رَبِّ ٱشۡرَحۡ لِي صَدۡرِي وَيَسِّرۡ لِيٓ أَمۡرِي وَٱحۡلُلۡ عُقۡدَةٗ مِّن لِّسَانِي يَفۡقَهُواْ قَوۡلِي","s":[[2373,0.68],[2374,0],[2375,0],[2376,0]]},"yol":{"ar":"سُبۡحَٰنَ ٱلَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُۥ مُقۡرِنِينَ وَإِنَّآ إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ","s":[[4338,13.01],[4339,0]]},"huzur":{"ar":"حَسۡبُنَا ٱللَّهُ وَنِعۡمَ ٱلۡوَكِيلُ","s":[[466,18.1]]},"is":{"ar":"رَبِّ إِنِّي لِمَآ أَنزَلۡتَ إِلَيَّ مِنۡ خَيۡرٖ فَقِيرٞ","s":[[3276,7.71]]},"aile":{"ar":"رَبَّنَا هَبۡ لَنَا مِنۡ أَزۡوَٰجِنَا وَذُرِّيَّـٰتِنَا قُرَّةَ أَعۡيُنٖ وَٱجۡعَلۡنَا لِلۡمُتَّقِينَ إِمَامًا","s":[[2929,2.65]]},"vefat":{"ar":"رَبَّنَا ٱغۡفِرۡ لِي وَلِوَٰلِدَيَّ وَلِلۡمُؤۡمِنِينَ يَوۡمَ يَقُومُ ٱلۡحِسَابُ","s":[[1791,0]]},"anababa":{"ar":"رَّبِّ ٱرۡحَمۡهُمَا كَمَا رَبَّيَانِي صَغِيرٗا","s":[[2053,5.27]]},"rabbena":{"ar":"رَبَّنَآ ءَاتِنَا فِي ٱلدُّنۡيَا حَسَنَةٗ وَفِي ٱلۡأٓخِرَةِ حَسَنَةٗ وَقِنَا عَذَابَ ٱلنَّارِ","s":[[208,3.24]]},"zurriyet":{"ar":"رَبِّ هَبۡ لِي مِن لَّدُنكَ ذُرِّيَّةٗ طَيِّبَةًۖ إِنَّكَ سَمِيعُ ٱلدُّعَآءِ","s":[[331,5.29]]},"ilim":{"ar":"رَّبِّ زِدۡنِي عِلۡمٗا","s":[[2462,14.28]]},"kalp":{"ar":"أَلَا بِذِكۡرِ ٱللَّهِ تَطۡمَئِنُّ ٱلۡقُلُوبُ","s":[[1735,10.84]]},"fel1":{"ar":"قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ","s":[[6226,0]]},"fel2":{"ar":"مِن شَرِّ مَا خَلَقَ","s":[[6227,0]]},"fel3":{"ar":"وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","s":[[6228,0]]},"fel4":{"ar":"وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِي ٱلۡعُقَدِ","s":[[6229,0]]},"fel5":{"ar":"وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ","s":[[6230,0]]},"yalniz":{"ar":"رَبِّ لَا تَذَرۡنِي فَرۡدٗا وَأَنتَ خَيۡرُ ٱلۡوَٰرِثِينَ","s":[[2572,5.09]]},"namaz":{"ar":"رَبِّ ٱجۡعَلۡنِي مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِيۚ رَبَّنَا وَتَقَبَّلۡ دُعَآءِ","s":[[1790,0]]},"hidayet":{"ar":"رَبَّنَا لَا تُزِغۡ قُلُوبَنَا بَعۡدَ إِذۡ هَدَيۡتَنَا وَهَبۡ لَنَا مِن لَّدُنكَ رَحۡمَةًۚ إِنَّكَ أَنتَ ٱلۡوَهَّابُ","s":[[301,0]]},"tovbe":{"ar":"رَبَّنَا ظَلَمۡنَآ أَنفُسَنَا وَإِن لَّمۡ تَغۡفِرۡ لَنَا وَتَرۡحَمۡنَا لَنَكُونَنَّ مِنَ ٱلۡخَٰسِرِينَ","s":[[977,1.01]]},"ev":{"ar":"رَّبِّ أَنزِلۡنِي مُنزَلٗا مُّبَارَكٗا وَأَنتَ خَيۡرُ ٱلۡمُنزِلِينَ","s":[[2702,0.44]]},"tevfik":{"ar":"وَمَا تَوۡفِيقِيٓ إِلَّا بِٱللَّهِۚ عَلَيۡهِ تَوَكَّلۡتُ وَإِلَيۡهِ أُنِيبُ","s":[[1561,28.29]]},"tevekkul":{"ar":"حَسۡبُنَا ٱللَّهُ وَنِعۡمَ ٱلۡوَكِيلُ","s":[[466,18.1]]}};
+const AYET={"besmele":{"ar":"بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","s":[[1,0]]},"hamd":{"ar":"ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ","s":[[2,0]]},"fatiha":[{"ar":"بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","s":[[1,0]]},{"ar":"ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ","s":[[2,0]]},{"ar":"ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","s":[[3,0]]},{"ar":"مَٰلِكِ يَوۡمِ ٱلدِّينِ","s":[[4,0]]},{"ar":"إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ","s":[[5,0]]},{"ar":"ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ","s":[[6,0]]},{"ar":"صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ","s":[[7,0]]}],"sifa":{"ar":"وَإِذَا مَرِضۡتُ فَهُوَ يَشۡفِينِ","s":[[3012,0]]},"bereket":{"ar":"وَٱرۡزُقۡنَا وَأَنتَ خَيۡرُ ٱلرَّـٰزِقِينَ","s":[[783,27.88]]},"sinav":{"ar":"رَبِّ ٱشۡرَحۡ لِي صَدۡرِي وَيَسِّرۡ لِيٓ أَمۡرِي وَٱحۡلُلۡ عُقۡدَةٗ مِّن لِّسَانِي يَفۡقَهُواْ قَوۡلِي","s":[[2373,0.68],[2374,0],[2375,0],[2376,0]]},"yol":{"ar":"سُبۡحَٰنَ ٱلَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُۥ مُقۡرِنِينَ وَإِنَّآ إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ","s":[[4338,13.01],[4339,0]]},"huzur":{"ar":"حَسۡبُنَا ٱللَّهُ وَنِعۡمَ ٱلۡوَكِيلُ","s":[[466,18.1]]},"is":{"ar":"رَبِّ إِنِّي لِمَآ أَنزَلۡتَ إِلَيَّ مِنۡ خَيۡرٖ فَقِيرٞ","s":[[3276,7.71]]},"aile":{"ar":"رَبَّنَا هَبۡ لَنَا مِنۡ أَزۡوَٰجِنَا وَذُرِّيَّـٰتِنَا قُرَّةَ أَعۡيُنٖ وَٱجۡعَلۡنَا لِلۡمُتَّقِينَ إِمَامًا","s":[[2929,2.65]]},"vefat":{"ar":"رَبَّنَا ٱغۡفِرۡ لِي وَلِوَٰلِدَيَّ وَلِلۡمُؤۡمِنِينَ يَوۡمَ يَقُومُ ٱلۡحِسَابُ","s":[[1791,0]]},"anababa":{"ar":"رَّبِّ ٱرۡحَمۡهُمَا كَمَا رَبَّيَانِي صَغِيرٗا","s":[[2053,5.27]]},"rabbena":{"ar":"رَبَّنَآ ءَاتِنَا فِي ٱلدُّنۡيَا حَسَنَةٗ وَفِي ٱلۡأٓخِرَةِ حَسَنَةٗ وَقِنَا عَذَابَ ٱلنَّارِ","s":[[208,3.24]]},"zurriyet":{"ar":"رَبِّ هَبۡ لِي مِن لَّدُنكَ ذُرِّيَّةٗ طَيِّبَةًۖ إِنَّكَ سَمِيعُ ٱلدُّعَآءِ","s":[[331,5.29]]},"ilim":{"ar":"رَّبِّ زِدۡنِي عِلۡمٗا","s":[[2462,14.28]]},"kalp":{"ar":"أَلَا بِذِكۡرِ ٱللَّهِ تَطۡمَئِنُّ ٱلۡقُلُوبُ","s":[[1735,10.84]]},"fel1":{"ar":"قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ","s":[[6226,0]]},"fel2":{"ar":"مِن شَرِّ مَا خَلَقَ","s":[[6227,0]]},"fel3":{"ar":"وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","s":[[6228,0]]},"fel4":{"ar":"وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِي ٱلۡعُقَدِ","s":[[6229,0]]},"fel5":{"ar":"وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ","s":[[6230,0]]},"yalniz":{"ar":"رَبِّ لَا تَذَرۡنِي فَرۡدٗا وَأَنتَ خَيۡرُ ٱلۡوَٰرِثِينَ","s":[[2572,5.09]]},"namaz":{"ar":"رَبِّ ٱجۡعَلۡنِي مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِيۚ رَبَّنَا وَتَقَبَّلۡ دُعَآءِ","s":[[1790,0]]},"hidayet":{"ar":"رَبَّنَا لَا تُزِغۡ قُلُوبَنَا بَعۡدَ إِذۡ هَدَيۡتَنَا وَهَبۡ لَنَا مِن لَّدُنكَ رَحۡمَةًۚ إِنَّكَ أَنتَ ٱلۡوَهَّابُ","s":[[301,0]]},"tovbe":{"ar":"رَبَّنَا ظَلَمۡنَآ أَنفُسَنَا وَإِن لَّمۡ تَغۡفِرۡ لَنَا وَتَرۡحَمۡنَا لَنَكُونَنَّ مِنَ ٱلۡخَٰسِرِينَ","s":[[977,1.01]]},"ev":{"ar":"رَّبِّ أَنزِلۡنِي مُنزَلٗا مُّبَارَكٗا وَأَنتَ خَيۡرُ ٱلۡمُنزِلِينَ","s":[[2702,0.44]]},"tevfik":{"ar":"وَمَا تَوۡفِيقِيٓ إِلَّا بِٱللَّهِۚ عَلَيۡهِ تَوَكَّلۡتُ وَإِلَيۡهِ أُنِيبُ","s":[[1561,28.29]]},"salat":{"ar":"إِنَّ ٱللَّهَ وَمَلَـٰٓئِكَتَهُۥ يُصَلُّونَ عَلَى ٱلنَّبِيِّۚ يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ صَلُّواْ عَلَيۡهِ وَسَلِّمُواْ تَسۡلِيمًا","s":[[3589,0]]},"eyyub":{"ar":"أَنِّي مَسَّنِيَ ٱلضُّرُّ وَأَنتَ أَرۡحَمُ ٱلرَّـٰحِمِينَ","s":[[2566,5.01]]},"usr":{"ar":"فَإِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرًا إِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرٗا","s":[[6095,0],[6096,0]]},"yunus":{"ar":"لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبۡحَٰنَكَ إِنِّي كُنتُ مِنَ ٱلظَّـٰلِمِينَ","s":[[2570,13.22]]},"raciun":{"ar":"إِنَّا لِلَّهِ وَإِنَّآ إِلَيۡهِ رَٰجِعُونَ","s":[[163,10.63]]},"nefis":{"ar":"يَـٰٓأَيَّتُهَا ٱلنَّفۡسُ ٱلۡمُطۡمَئِنَّةُ ٱرۡجِعِيٓ إِلَىٰ رَبِّكِ رَاضِيَةٗ مَّرۡضِيَّةٗ","s":[[6020,0],[6021,0]]},"tekabbel":{"ar":"رَبَّنَا تَقَبَّلۡ مِنَّآۖ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلۡعَلِيمُ","s":[[134,6.9]]},"tevekkul":{"ar":"حَسۡبُنَا ٱللَّهُ وَنِعۡمَ ٱلۡوَكِيلُ","s":[[466,18.1]]}};
 /* ar: Arapça, ok: okunuş, tr: kısa anlam, k: kaynak */
 const D={
  besmele:{...AYET.besmele,ok:"Bismillâhirrahmânirrahîm.",tr:"Rahmân ve Rahîm olan Allah'ın adıyla.",k:"Fâtiha 1"},
  hamd:{...AYET.hamd,ok:"Elhamdü lillâhi rabbil-âlemîn.",tr:"Hamd, âlemlerin Rabbi olan Allah'a aittir.",k:"Fâtiha 2"},
- salavat:{ar:"اللَّهُمَّ صَلِّ عَلَىٰ سَيِّدِنَا مُحَمَّدٍ وَعَلَىٰ آلِ سَيِّدِنَا مُحَمَّدٍ",ok:"Allâhümme salli alâ seyyidinâ Muhammedin ve alâ âli seyyidinâ Muhammed.",tr:"Allah'ım, Efendimiz Muhammed'e ve ailesine salât eyle.",k:"Salavat"},
  sifa:{...AYET.sifa,ok:"Ve izâ meridtü fe hüve yeşfîn.",tr:"Hastalandığımda bana şifa veren O'dur.",k:"Şuarâ 80, Hz. İbrahim'in sözü"},
- sifa2:{ar:"اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَاسَ",ok:"Allâhümme rabben-nâs, ezhibil-be's.",tr:"İnsanların Rabbi olan Allah'ım, bu sıkıntıyı gider.",k:"Hadis: Buhârî, Tıb; Müslim, Selâm"},
- sifa3:{ar:"اشْفِ أَنْتَ الشَّافِي لَا شِفَاءَ إِلَّا شِفَاؤُكَ شِفَاءً لَا يُغَادِرُ سَقَمًا",ok:"İşfi enteş-şâfî, lâ şifâe illâ şifâük, şifâen lâ yugâdiru sekamâ.",tr:"Şifa ver, şifa veren sensin. Senin şifandan başka şifa yoktur. Hiç hastalık bırakmayan bir şifa ver.",k:"Aynı hadisin devamı"},
  bereket:{...AYET.bereket,ok:"Verzuknâ ve ente hayrur-râzikîn.",tr:"Bizi rızıklandır, sen rızık verenlerin en hayırlısısın.",k:"Mâide 114, Hz. İsa'nın duası"},
  sinav:{...AYET.sinav,ok:"Rabbişrah lî sadrî ve yessir lî emrî vahlül ukdeten min lisânî yefkahû kavlî.",tr:"Rabbim, gönlümü ferahlat, işimi kolaylaştır, dilimdeki düğümü çöz ki sözümü anlasınlar.",k:"Tâhâ 25-28, Hz. Musa'nın duası"},
  yol:{...AYET.yol,ok:"Sübhânellezî sahhara lenâ hâzâ ve mâ künnâ lehû mukrinîn. Ve innâ ilâ rabbinâ le münkalibûn.",tr:"Bunu hizmetimize veren Allah her eksiklikten uzaktır, yoksa bizim buna gücümüz yetmezdi. Şüphesiz biz Rabbimize döneceğiz.",k:"Zuhruf 13-14"},
@@ -137,46 +143,50 @@ const D={
  tovbe:{...AYET.tovbe,ok:"Rabbenâ zalemnâ enfüsenâ ve in lem tağfir lenâ ve terhamnâ lenekûnenne minel-hâsirîn.",tr:"Rabbimiz, biz kendimize yazık ettik. Bizi bağışlamaz, bize acımazsan kaybedenlerden oluruz.",k:"A'râf 23, Hz. Âdem ile Havva'nın duası"},
  ev:{...AYET.ev,ok:"Rabbi enzilnî münzelen mübâraken ve ente hayrul-münzilîn.",tr:"Rabbim, beni bereketli bir yere yerleştir. Sen yerleştirenlerin en hayırlısısın.",k:"Mü'minûn 29, Hz. Nuh'un duası"},
  tevfik:{...AYET.tevfik,ok:"Ve mâ tevfîkî illâ billâh, aleyhi tevekkeltü ve ileyhi ünîb.",tr:"Başarım ancak Allah'ın yardımıyladır. O'na güvendim, O'na yönelirim.",k:"Hûd 88, Hz. Şuayb'ın sözü"},
+ salat:{...AYET.salat,ok:"İnnallâhe ve melâiketehû yusallûne alen-nebiyy, yâ eyyühellezîne âmenû sallû aleyhi ve sellimû teslîmâ.",tr:"Allah ve melekleri Peygamber'e salât eder. Ey iman edenler, siz de ona salât ve selam edin.",k:"Ahzâb 56"},
+ eyyub:{...AYET.eyyub,ok:"Ennî messeniyed-durru ve ente erhamur-râhimîn.",tr:"Başıma bu dert geldi, sen merhametlilerin en merhametlisisin.",k:"Enbiyâ 83, Hz. Eyyub'un duası"},
+ usr:{...AYET.usr,ok:"Fe inne meal-usri yusrâ. İnne meal-usri yusrâ.",tr:"Şüphesiz zorlukla beraber bir kolaylık vardır. Gerçekten zorlukla beraber bir kolaylık vardır.",k:"İnşirâh 5-6"},
+ yunus:{...AYET.yunus,ok:"Lâ ilâhe illâ ente sübhâneke innî küntü minez-zâlimîn.",tr:"Senden başka ilah yoktur, seni tenzih ederim. Ben gerçekten kendime yazık edenlerden oldum.",k:"Enbiyâ 87, Hz. Yunus'un duası"},
+ raciun:{...AYET.raciun,ok:"İnnâ lillâhi ve innâ ileyhi râciûn.",tr:"Biz Allah'a aitiz ve sonunda O'na döneceğiz.",k:"Bakara 156"},
+ nefis:{...AYET.nefis,ok:"Yâ eyyetühen-nefsül-mutmainneh. İrciî ilâ rabbiki râdıyeten merdıyyeh.",tr:"Ey huzura ermiş nefis, razı olmuş ve razı olunmuş olarak Rabbine dön.",k:"Fecr 27-28"},
+ tekabbel:{...AYET.tekabbel,ok:"Rabbenâ tekabbel minnâ, inneke entes-semîul-alîm.",tr:"Rabbimiz, bizden kabul buyur. Şüphesiz her şeyi işiten, bilen sensin.",k:"Bakara 127, Hz. İbrahim ile Hz. İsmail'in duası"},
  rabbena:{...AYET.rabbena,ok:"Rabbenâ âtinâ fid-dünyâ haseneten ve fil-âhirati haseneten ve kınâ azâben-nâr.",tr:"Rabbimiz, bize dünyada da iyilik ver, ahirette de iyilik ver, bizi ateş azabından koru.",k:"Bakara 201"}
 };
 const FO=["Bismillâhirrahmânirrahîm.","Elhamdü lillâhi rabbil-âlemîn.","Errahmânirrahîm.","Mâliki yevmiddîn.","İyyâke na'büdü ve iyyâke nestaîn.","İhdinas-sırâtal-müstakîm.","Sırâtallezîne en'amte aleyhim, gayril-mağdûbi aleyhim ve leddâllîn."];
 const FT=["Rahmân ve Rahîm olan Allah'ın adıyla.","Hamd, âlemlerin Rabbi Allah'a aittir.","O, Rahmân'dır, Rahîm'dir.","Hesap gününün sahibidir.","Yalnız sana kulluk eder, yalnız senden yardım dileriz.","Bizi doğru yola ilet.","Nimet verdiklerinin yoluna; gazaba uğrayanların ve sapanların yoluna değil."];
-const KIM={ben:["Kendim","",""],anne:["Annem","annesi","f"],baba:["Babam","babası","m"],es:["Eşim","eşi",""],evlat:["Çocuğum","evladı",""],kardes:["Kardeşim","kardeşi",""],dost:["Arkadaşım","arkadaşı",""],biri:["Başka biri","sevdiği bir insan",""]};
-/* ---------- dua motoru: yazıdan kişiyi ve konuları anlar, Arapça duayı ona göre kurar ----------
-   Arapçada {u} {i} {kul} zamirleri, Türkçede {ona} {onu} {onun} kişiye göre dolar. */
-const ZAMIR={m:{u:"هُ",i:"هِ",kul:"لِعَبْدِكَ هٰذَا",olu:"لِعَبْدِكَ الَّذِي انْتَقَلَ إِلَىٰ رَحْمَتِكَ",ona:"ona",onu:"onu",onun:"onun"},
- f:{u:"هَا",i:"هَا",kul:"لِأَمَتِكَ هٰذِهِ",olu:"لِأَمَتِكَ الَّتِي انْتَقَلَتْ إِلَىٰ رَحْمَتِكَ",ona:"ona",onu:"onu",onun:"onun"},
- p:{u:"هُمْ",i:"هِمْ",kul:"لِعِبَادِكَ هٰؤُلَاءِ",olu:"لِعِبَادِكَ الَّذِينَ انْتَقَلُوا إِلَىٰ رَحْمَتِكَ",ona:"onlara",onu:"onları",onun:"onların"}};
-const YAKIN=[[/\bbabaannem/,"babaannesi","f"],[/\banneannem/,"anneannesi","f"],[/\bannem|\banam\b|\banama\b/,"annesi","f"],[/\bbabam/,"babası","m"],[/\bdedem/,"dedesi","m"],[/\bninem|\bnenem/,"ninesi","f"],[/\babim|\bagabeyim/,"abisi","m"],[/\bablam/,"ablası","f"],[/\bkardesim/,"kardeşi",""],[/\bkizim/,"kızı","f"],[/\boglum/,"oğlu","m"],[/\bbebegi|\bcocugum/,"evladı",""],[/\bcocuklarim/,"çocukları","p"],[/\bkarim\b|\bkarimi|\bkarima|\bhanimim/,"eşi","f"],[/\bkocam/,"eşi","m"],[/\besim\b|\besime|\besimi|\besimin/,"eşi",""],[/\bsevgilim|\bnisanlim/,"sevdiği",""],[/\bteyzem/,"teyzesi","f"],[/\bhalam/,"halası","f"],[/\bamcam/,"amcası","m"],[/\bdayim/,"dayısı","m"],[/\byengem/,"yengesi","f"],[/\benistem/,"eniştesi","m"],[/\bkuzenim/,"kuzeni",""],[/\byegenim/,"yeğeni",""],[/\bkomsum/,"komşusu",""],[/\bogretmenim|\bhocam/,"hocası",""],[/\barkadasim\b|\barkadasima|\barkadasimi|\bdostum/,"arkadaşı",""],[/\barkadaslarim/,"arkadaşları","p"],[/\bailem|\bailemiz/,"ailesi","p"]];
+const KIM={ben:["Kendim",""],anne:["Annem","annesi"],baba:["Babam","babası"],es:["Eşim","eşi"],evlat:["Çocuğum","evladı"],kardes:["Kardeşim","kardeşi"],dost:["Arkadaşım","arkadaşı"],biri:["Başka biri","sevdiği bir insan"]};
+/* ---------- dua motoru: yazıdan kişiyi ve konuları anlar, konuya uyan ayetleri seçer ----------
+   Sesli okunan her şey ayettir. d: o sırada altta akan, kişiye özel Türkçe dua. {ona} {onu} {onun} kişiye göre dolar. */
+const YAKIN=[[/\bbabaannem/,"babaannesi",""],[/\banneannem/,"anneannesi",""],[/\bannem|\banam\b|\banama\b/,"annesi",""],[/\bbabam/,"babası",""],[/\bdedem/,"dedesi",""],[/\bninem|\bnenem/,"ninesi",""],[/\babim|\bagabeyim/,"abisi",""],[/\bablam/,"ablası",""],[/\bkardesim/,"kardeşi",""],[/\bkizim/,"kızı",""],[/\boglum/,"oğlu",""],[/\bbebegi|\bcocugum/,"evladı",""],[/\bcocuklarim/,"çocukları","p"],[/\bkarim\b|\bkarimi|\bkarima|\bhanimim/,"eşi",""],[/\bkocam/,"eşi",""],[/\besim\b|\besime|\besimi|\besimin/,"eşi",""],[/\bsevgilim|\bnisanlim/,"sevdiği",""],[/\bteyzem/,"teyzesi",""],[/\bhalam/,"halası",""],[/\bamcam/,"amcası",""],[/\bdayim/,"dayısı",""],[/\byengem/,"yengesi",""],[/\benistem/,"eniştesi",""],[/\bkuzenim/,"kuzeni",""],[/\byegenim/,"yeğeni",""],[/\bkomsum/,"komşusu",""],[/\bogretmenim|\bhocam/,"hocası",""],[/\barkadasim\b|\barkadasima|\barkadasimi|\bdostum/,"arkadaşı",""],[/\barkadaslarim/,"arkadaşları","p"],[/\bailem|\bailemiz/,"ailesi","p"]];
 const KONU={
- vefat:{ad:"vefat eden için",rx:/vefat|rahmetli|merhum|öldü|ölen |mezar|kabri|kabir|cenaze|toprağa ver|şehit|(^|\s)(babaanne|anneanne|anne|baba|dede|nine|nene|abi|abla|kardeş|kızımı|oğl|eşim|teyze|hala|amca|dayı|yenge|enişte|kuzen|arkadaş|dost|komşu|hoca|öğretmen|bebe|onu)\S*\s+(\S+\s+){0,4}kaybet/,a:["vefat"],d:[["اللَّهُمَّ اغْفِرْ لَ{u} وَارْحَمْ{u}، وَعَافِ{i} وَاعْفُ عَنْ{u}، وَأَكْرِمْ نُزُلَ{u}","Allah'ım, {onu} bağışla, {ona} merhamet et, afiyet ver, kusurlarını affet ve {onu} güzel ağırla.","Hadis: Müslim, Cenâiz"],["اللَّهُمَّ اجْعَلْ قَبْرَ{u} رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ","Allah'ım, {onun} kabrini cennet bahçelerinden bir bahçe eyle."],["اللَّهُمَّ ارْزُقْ أَهْلَ{u} الصَّبْرَ وَالسُّلْوَانَ","Allah'ım, geride kalan yakınlarına sabır ve teselli ver."]]},
- ameliyat:{ad:"ameliyat",rx:/ameliyat|operasyon|narkoz/,a:["sifa"],d:[["اللَّهُمَّ يَسِّرْ لَ{u} هٰذِهِ الْعَمَلِيَّةَ، وَسَدِّدْ أَيْدِيَ الْأَطِبَّاءِ","Allah'ım, bu ameliyatı {ona} kolay kıl, doktorların elini isabetli eyle."],["اللَّهُمَّ رُدَّ{u} إِلَىٰ أَهْلِ{i} بِالصِّحَّةِ وَالْعَافِيَةِ","Allah'ım, {onu} ailesine sağlık ve afiyetle kavuştur."]]},
- sifa:{ad:"şifa",rx:/hasta|sifa|agri|agriyor|iyiles|saglig|saglik|tedavi|kanser|ates[li]|grip|kalp hast|kalp kriz|kalbi var|seker hast|tansiyon|doktor|yogun bakim|kaza gecir|kirildi|\bkolu\b|bacagi |ilac/,a:["sifa","sifa2","sifa3"],d:[["اللَّهُمَّ اشْفِ{i} شِفَاءً عَاجِلًا، وَأَلْبِسْ{u} ثَوْبَ الصِّحَّةِ وَالْعَافِيَةِ","Allah'ım, {ona} tez zamanda şifa ver, {onu} sağlık ve afiyetle kuşat."],["اللَّهُمَّ خَفِّفْ أَلَمَ{u} وَارْزُقْ{u} الصَّبْرَ وَالْقُوَّةَ","Allah'ım, {onun} ağrısını hafiflet, {ona} sabır ve kuvvet ver."]]},
- dogum:{ad:"hamilelik ve doğum",rx:/hamile|gebe|dogum(?! gunu)|dogacak|bebek bekli/,a:["zurriyet"],d:[["اللَّهُمَّ يَسِّرِ الْوِلَادَةَ، وَاحْفَظِ الْأُمَّ وَجَنِينَهَا","Allah'ım, doğumu kolaylaştır, anneyi ve bebeğini koru."]]},
- cocuk:{ad:"çocuk sahibi olmak",rx:/cocugumuz olsun|cocugum olsun|cocuk sahibi|bebegimiz olsun|cocuk isti|hamile kal/,a:["zurriyet"],d:[["اللَّهُمَّ ارْزُقْ{u} ذُرِّيَّةً صَالِحَةً","Allah'ım, {ona} hayırlı evlat nasip eyle."]]},
- sinav:{ad:"sınav ve ders",rx:/sinav|yks|lgs|kpss|dgs|ales|vize|final|imtihan|universite|okul|ders(?!i ver)|karne|yazili|ehliyet/,a:["sinav","ilim"],d:[["اللَّهُمَّ ثَبِّتْ قَلْبَ{u}، وَوَفِّقْ{u} فِي امْتِحَانِ{i}","Allah'ım, {onun} kalbini sakin ve sağlam tut, sınavında başarılı kıl."],["اللَّهُمَّ لَا تُضَيِّعْ تَعَبَ{u}، وَاكْتُبْ لَ{u} النَّجَاحَ","Allah'ım, {onun} emeğini boşa çıkarma, {ona} başarı yaz."]]},
- borc:{ad:"borç ve geçim",rx:/borc|kredi|haciz|icra|taksit|gecim|\bkira(?!z)|fatura|\bpara\b|parasiz|param|maddi/,a:["bereket"],d:[["اللَّهُمَّ اكْفِ{i} بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِ{i} بِفَضْلِكَ عَمَّنْ سِوَاكَ","Allah'ım, helalinle yetindirip {onu} haramdan koru, lütfunla kimseye muhtaç etme.","Tirmizî, Deavât'taki duadan uyarlandı"],["اللَّهُمَّ اقْضِ دَيْنَ{u} وَفَرِّجْ كَرْبَ{u}","Allah'ım, {onun} borcunu ödemesini nasip et, sıkıntısını gider."]]},
- tarla:{ad:"tarla ve ürün",rx:/tarla|\bekin|hasat|bugday|aycicek|yagmur|kurak|ciftci|bahcem|hayvancilik|mahsul|gubre/,a:["bereket"],d:[["اللَّهُمَّ أَنْزِلْ عَلَيْنَا الْغَيْثَ، وَبَارِكْ لَنَا فِي الزَّرْعِ وَالثَّمَرِ","Allah'ım, bize rahmet yağmuru indir, ekinimize ve ürünümüze bereket ver."]]},
- ticaret:{ad:"dükkân ve kazanç",rx:/dukkan|esnaf|satis|musteri|ticaret|kazanc|rizk|rizik|bereket|sirket|isyeri|is yeri|siparis/,a:["bereket"],d:[["اللَّهُمَّ ارْزُقْ{u} رِزْقًا حَلَالًا طَيِّبًا وَاسِعًا، وَبَارِكْ لَ{u} فِيهِ","Allah'ım, {ona} helal, temiz ve bol rızık ver, bereketli kıl."],["اللَّهُمَّ بَارِكْ فِي عَمَلِ{i} وَتِجَارَتِ{i}","Allah'ım, {onun} işine ve ticaretine bereket ver."]]},
- is:{ad:"iş",rx:/issiz|isimi kaybet|isten at|isler[ei]* (iyi|kotu)|is bul|is ari|ise gir|ise alin|is gorus|mulakat|terfi|isten cik|patronum|maas|atama|tayin|islerim|isim yol|isler yol/,a:["is"],d:[["اللَّهُمَّ افْتَحْ لَ{u} أَبْوَابَ فَضْلِكَ، وَارْزُقْ{u} عَمَلًا حَلَالًا مُبَارَكًا","Allah'ım, {ona} lütuf kapılarını aç, helal ve bereketli bir iş nasip et."],["اللَّهُمَّ يَسِّرْ أُمُورَ{u} كُلَّهَا","Allah'ım, {onun} bütün işlerini kolaylaştır."]]},
- yol:{ad:"yolculuk",rx:/yolcu|yola cik|seyahat|ucak|otobus|araba kullan|tatile|gurbet|umre|hacca|yurt disi/,a:["yol"],d:[["اللَّهُمَّ احْفَظْ{u} فِي سَفَرِ{i}، وَرُدَّ{u} إِلَىٰ أَهْلِ{i} بِالسَّلَامَةِ","Allah'ım, {onu} yolculuğunda koru, ailesine selametle kavuştur."]]},
- asker:{ad:"askerlik",rx:/asker|vatani gorev|nobet/,a:["tevekkul"],d:[["اللَّهُمَّ احْفَظْ{u} بِعَيْنِكَ الَّتِي لَا تَنَامُ، وَرُدَّ{u} إِلَىٰ أَهْلِ{i} بِالسَّلَامَةِ","Allah'ım, {onu} hiç uyumayan gözetiminle koru, ailesine selametle kavuştur."]]},
- nazar:{ad:"nazar ve korunma",rx:/nazar|kem goz|haset|kiskan|buyu yap|koru|korun|tehlike/,a:["fel1","fel2","fel3","fel4","fel5"],d:[["اللَّهُمَّ احْفَظْ{u} مِنَ الْعَيْنِ وَالْحَسَدِ وَمِنْ كُلِّ سُوءٍ","Allah'ım, {onu} nazardan, hasetten ve her kötülükten koru."]]},
- korku:{ad:"korku ve uyku",rx:/korku|korkuyor|uyuyam|uyku|kabus|karabasan|panik/,a:["huzur","kalp"],d:[["اللَّهُمَّ أَذْهِبْ عَنْ{u} الْخَوْفَ، وَارْزُقْ{u} نَوْمًا هَادِئًا","Allah'ım, {ondan} korkuyu gider, {ona} sakin bir uyku ver."]]},
- huzur:{ad:"huzur",rx:/huzur|stres|kaygi|sikint|bunal|uzgun|uzul|mutsuz|moral|dert|kafam|yorgun|\bicim\b|agliyor|depresyon|canim sik|mutlu|rahatla/,a:["kalp","huzur"],d:[["اللَّهُمَّ اشْرَحْ صَدْرَ{u} وَأَذْهِبْ هَمَّ{u} وَحُزْنَ{u}","Allah'ım, {onun} gönlünü ferahlat, kaygısını ve hüznünü gider."],["اللَّهُمَّ اجْعَلْ لَ{u} بَعْدَ الْعُسْرِ يُسْرًا","Allah'ım, zorluğun ardından {ona} kolaylık ver."]]},
- yalniz:{ad:"yalnızlık",rx:/yalniz|kimsem yok|kimse yok|terk et|ayrildi[kmg]|ozledi|ozluyor/,a:["yalniz"],d:[["اللَّهُمَّ آنِسْ وَحْدَتَ{u}، وَارْزُقْ{u} صُحْبَةً صَالِحَةً","Allah'ım, {onun} yalnızlığını gider, {ona} iyi dostlar nasip et."]]},
- evlilik:{ad:"evlilik",rx:/evlen|evlilik|dugun|nisanl|nisan tak|nikah|soz kes|kismet|dogru insan/,a:["aile"],d:[["اللَّهُمَّ ارْزُقْ{u} زَوَاجًا مُبَارَكًا وَمَوَدَّةً وَرَحْمَةً","Allah'ım, {ona} mübarek bir evlilik, sevgi ve merhamet nasip et."]]},
- aile:{ad:"aile ve barışma",rx:/kavga|\bkustu|kusuz|kuslu|baris|aram[iı]z|aramiz|bosan|yuva|aile ici|tartis|gecinem/,a:["aile"],d:[["اللَّهُمَّ أَلِّفْ بَيْنَ قُلُوبِنَا، وَأَصْلِحْ ذَاتَ بَيْنِنَا","Allah'ım, kalplerimizi birbirine ısındır, aramızı düzelt.","Hadis: Ebû Dâvûd, Salât"]]},
- evlat:{ad:"evlat",rx:/evlat|cocuklarim|hayirli evlat|namaz/,a:["namaz"],d:[["اللَّهُمَّ أَصْلِحْ أَوْلَادَنَا وَاحْفَظْهُمْ","Allah'ım, evlatlarımızı güzel ahlaklı eyle ve koru."]]},
- dogruyol:{ad:"doğru yol ve kötü alışkanlık",rx:/sigara|alkol|icki|kumar|bahis|bagimli|madde kullan|kotu arkadas|dogru yol|hidayet|islah/,a:["hidayet"],d:[["اللَّهُمَّ اهْدِ{i} إِلَىٰ سَوَاءِ السَّبِيلِ، وَأَعِنْ{u} عَلَىٰ تَرْكِ مَا يَضُرُّ{u}","Allah'ım, {onu} doğru yola ilet, kendisine zarar vereni bırakmasında {ona} yardım et."]]},
- tovbe:{ad:"af ve tövbe",rx:/tovbe|gunah|affet|af dile|pisman|bagisla/,a:["tovbe"],d:[["اللَّهُمَّ تُبْ عَلَيْ{i} وَاغْفِرْ لَ{u}، إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ","Allah'ım, {onun} tövbesini kabul et, {onu} bağışla. Tövbeleri kabul eden, merhamet eden sensin."]]},
- hak:{ad:"hak ve adalet",rx:/mahkeme|\bdava(?!r)|haksiz|iftira|zulum|adalet|hakkim|hapis|tutuk/,a:["tevekkul"],d:[["اللَّهُمَّ أَظْهِرِ الْحَقَّ، وَارْزُقْنَا الْعَدْلَ وَالْإِنْصَافَ","Allah'ım, hakkı ortaya çıkar, bize adalet ve insaf nasip et."]]},
- ev:{ad:"ev ve araba",rx:/\bev al|evimiz|yeni ev|tasin|araba al|araba[mn]|\bev sahibi/,a:["ev"],d:[["اللَّهُمَّ بَارِكْ لَ{u} فِيمَا رَزَقْتَ{u}، وَاجْعَلْهُ سَبَبَ خَيْرٍ","Allah'ım, {ona} verdiğin nimeti bereketli kıl ve hayra vesile eyle."]]},
- sukur:{ad:"şükür",rx:/sukur|sukret|tesekkur|cok sukur|kazandim|gecti cok/,a:["hamd"],d:[["اللَّهُمَّ لَكَ الْحَمْدُ وَلَكَ الشُّكْرُ عَلَىٰ نِعَمِكَ كُلِّهَا","Allah'ım, bütün nimetlerin için hamd de şükür de sanadır."]]},
- dunya:{ad:"zorda olan herkes",rx:/deprem|savas|filistin|gazze|\bsel\b|afet|yangin|vatan|ulkem|milletim|mazlum|dunya baris/,a:["tevekkul"],d:[["اللَّهُمَّ ارْفَعِ الْبَلَاءَ عَنَّا وَعَنْ جَمِيعِ الْمَظْلُومِينَ","Allah'ım, bizden ve bütün mazlumlardan belayı kaldır."],["اللَّهُمَّ أَنْزِلْ عَلَيْنَا السَّلَامَ وَالْأَمَانَ","Allah'ım, üzerimize barış ve güven indir."]]},
- hayvan:{ad:"hayvan dostun",rx:/kedi|kopegi|kopek|kusum\b|kuzu|\binegi|\binek|hayvan(?!c)/,a:["tevekkul"],d:[["اللَّهُمَّ الْطُفْ بِهٰذَا الْحَيَوَانِ وَارْحَمْهُ","Allah'ım, bu hayvana lütfunla ve merhametinle muamele et."]]},
- basari:{ad:"başarı",rx:/basari|basar|proje|oyunum|uygulama|\bmac[iı]?\b|turnuva|hayal|hedef|kanal|video|\bsite/,a:["tevfik"],d:[["اللَّهُمَّ وَفِّقْ{u} لِمَا تُحِبُّ وَتَرْضَىٰ، وَبَارِكْ فِي سَعْيِ{i}","Allah'ım, {onu} sevdiğin ve razı olduğun işlerde başarılı kıl, çabasına bereket ver."]]},
- genel:{ad:"hayırlısı",rx:/$^/,a:["tevfik"],d:[["اللَّهُمَّ اقْضِ حَاجَتَ{u} إِنْ كَانَ فِيهَا خَيْرٌ لَ{u}","Allah'ım, {onun} için hayırlıysa bu isteğini gerçekleştir."],["اللَّهُمَّ ارْزُقْ{u} الصِّحَّةَ وَالطُّمَأْنِينَةَ وَحُسْنَ الْخَاتِمَةِ","Allah'ım, {ona} sağlık, huzur ve güzel bir son nasip et."]]}
+ vefat:{ad:"vefat eden için",rx:/vefat|rahmetli|merhum|öldü|ölen |mezar|kabri|kabir|cenaze|toprağa ver|şehit|(^|\s)(babaanne|anneanne|anne|baba|dede|nine|nene|abi|abla|kardeş|kızımı|oğl|eşim|teyze|hala|amca|dayı|yenge|enişte|kuzen|arkadaş|dost|komşu|hoca|öğretmen|bebe|onu)\S*\s+(\S+\s+){0,4}kaybet/,a:["raciun","vefat","nefis"],d:["Allah'ım, {onu} bağışla, {ona} merhamet et, afiyet ver, kusurlarını affet ve {onu} güzel ağırla.","Allah'ım, {onun} kabrini cennet bahçelerinden bir bahçe eyle.","Allah'ım, geride kalan yakınlarına sabır ve teselli ver."]},
+ ameliyat:{ad:"ameliyat",rx:/ameliyat|operasyon|narkoz/,a:["eyyub","sifa"],d:["Allah'ım, bu ameliyatı {ona} kolay kıl, doktorların elini isabetli eyle.","Allah'ım, {onu} ailesine sağlık ve afiyetle kavuştur."]},
+ sifa:{ad:"şifa",rx:/hasta|sifa|agri|agriyor|iyiles|saglig|saglik|tedavi|kanser|ates[li]|grip|kalp hast|kalp kriz|kalbi var|seker hast|tansiyon|doktor|yogun bakim|kaza gecir|kirildi|\bkolu\b|bacagi |ilac/,a:["sifa","eyyub"],d:["Allah'ım, {ona} tez zamanda şifa ver, {onu} sağlık ve afiyetle kuşat.","Allah'ım, {onun} ağrısını hafiflet, {ona} sabır ve kuvvet ver."]},
+ dogum:{ad:"hamilelik ve doğum",rx:/hamile|gebe|dogum(?! gunu)|dogacak|bebek bekli/,a:["zurriyet"],d:["Allah'ım, doğumu kolaylaştır, anneyi ve bebeğini koru."]},
+ cocuk:{ad:"çocuk sahibi olmak",rx:/cocugumuz olsun|cocugum olsun|cocuk sahibi|bebegimiz olsun|cocuk isti|hamile kal/,a:["zurriyet"],d:["Allah'ım, {ona} hayırlı evlat nasip eyle."]},
+ sinav:{ad:"sınav ve ders",rx:/sinav|yks|lgs|kpss|dgs|ales|vize|final|imtihan|universite|okul|ders(?!i ver)|karne|yazili|ehliyet/,a:["sinav","ilim"],d:["Allah'ım, {onun} kalbini sakin ve sağlam tut, sınavında başarılı kıl.","Allah'ım, {onun} emeğini boşa çıkarma, {ona} başarı yaz."]},
+ borc:{ad:"borç ve geçim",rx:/borc|kredi|haciz|icra|taksit|gecim|\bkira(?!z)|fatura|\bpara\b|parasiz|param|maddi/,a:["bereket","usr"],d:["Allah'ım, helalinle yetindirip {onu} haramdan koru, lütfunla kimseye muhtaç etme.","Allah'ım, {onun} borcunu ödemesini nasip et, sıkıntısını gider."]},
+ tarla:{ad:"tarla ve ürün",rx:/tarla|\bekin|hasat|bugday|aycicek|yagmur|kurak|ciftci|bahcem|hayvancilik|mahsul|gubre/,a:["bereket"],d:["Allah'ım, bize rahmet yağmuru indir, ekinimize ve ürünümüze bereket ver."]},
+ ticaret:{ad:"dükkân ve kazanç",rx:/dukkan|esnaf|satis|musteri|ticaret|kazanc|rizk|rizik|bereket|sirket|isyeri|is yeri|siparis/,a:["bereket"],d:["Allah'ım, {ona} helal, temiz ve bol rızık ver, bereketli kıl.","Allah'ım, {onun} işine ve ticaretine bereket ver."]},
+ is:{ad:"iş",rx:/issiz|isimi kaybet|isten at|isler[ei]* (iyi|kotu)|is bul|is ari|ise gir|ise alin|is gorus|mulakat|terfi|isten cik|patronum|maas|atama|tayin|islerim|isim yol|isler yol/,a:["is"],d:["Allah'ım, {ona} lütuf kapılarını aç, helal ve bereketli bir iş nasip et.","Allah'ım, {onun} bütün işlerini kolaylaştır."]},
+ yol:{ad:"yolculuk",rx:/yolcu|yola cik|seyahat|ucak|otobus|araba kullan|tatile|gurbet|umre|hacca|yurt disi/,a:["yol"],d:["Allah'ım, {onu} yolculuğunda koru, ailesine selametle kavuştur."]},
+ asker:{ad:"askerlik",rx:/asker|vatani gorev|nobet/,a:["tevekkul"],d:["Allah'ım, {onu} hiç uyumayan gözetiminle koru, ailesine selametle kavuştur."]},
+ nazar:{ad:"nazar ve korunma",rx:/nazar|kem goz|haset|kiskan|buyu yap|koru|korun|tehlike/,a:["fel1","fel2","fel3","fel4","fel5"],d:["Allah'ım, {onu} nazardan, hasetten ve her kötülükten koru."]},
+ korku:{ad:"korku ve uyku",rx:/korku|korkuyor|uyuyam|uyku|kabus|karabasan|panik/,a:["huzur","kalp"],d:["Allah'ım, {ondan} korkuyu gider, {ona} sakin bir uyku ver."]},
+ huzur:{ad:"huzur",rx:/huzur|stres|kaygi|sikint|bunal|uzgun|uzul|mutsuz|moral|dert|kafam|yorgun|\bicim\b|agliyor|depresyon|canim sik|mutlu|rahatla/,a:["kalp","usr"],d:["Allah'ım, {onun} gönlünü ferahlat, kaygısını ve hüznünü gider.","Allah'ım, zorluğun ardından {ona} kolaylık ver."]},
+ yalniz:{ad:"yalnızlık",rx:/yalniz|kimsem yok|kimse yok|terk et|ayrildi[kmg]|ozledi|ozluyor/,a:["yalniz"],d:["Allah'ım, {onun} yalnızlığını gider, {ona} iyi dostlar nasip et."]},
+ evlilik:{ad:"evlilik",rx:/evlen|evlilik|dugun|nisanl|nisan tak|nikah|soz kes|kismet|dogru insan/,a:["aile"],d:["Allah'ım, {ona} mübarek bir evlilik, sevgi ve merhamet nasip et."]},
+ aile:{ad:"aile ve barışma",rx:/kavga|\bkustu|kusuz|kuslu|baris|aram[iı]z|aramiz|bosan|yuva|aile ici|tartis|gecinem/,a:["aile"],d:["Allah'ım, kalplerimizi birbirine ısındır, aramızı düzelt."]},
+ evlat:{ad:"evlat",rx:/evlat|cocuklarim|hayirli evlat|namaz/,a:["namaz"],d:["Allah'ım, evlatlarımızı güzel ahlaklı eyle ve koru."]},
+ dogruyol:{ad:"doğru yol ve kötü alışkanlık",rx:/sigara|alkol|icki|kumar|bahis|bagimli|madde kullan|kotu arkadas|dogru yol|hidayet|islah/,a:["hidayet"],d:["Allah'ım, {onu} doğru yola ilet, kendisine zarar vereni bırakmasında {ona} yardım et."]},
+ tovbe:{ad:"af ve tövbe",rx:/tovbe|gunah|affet|af dile|pisman|bagisla/,a:["tovbe"],d:["Allah'ım, {onun} tövbesini kabul et, {onu} bağışla. Tövbeleri kabul eden, merhamet eden sensin."]},
+ hak:{ad:"hak ve adalet",rx:/mahkeme|\bdava(?!r)|haksiz|iftira|zulum|adalet|hakkim|hapis|tutuk/,a:["tevekkul"],d:["Allah'ım, hakkı ortaya çıkar, bize adalet ve insaf nasip et."]},
+ ev:{ad:"ev ve araba",rx:/\bev al|evimiz|yeni ev|tasin|araba al|araba[mn]|\bev sahibi/,a:["ev"],d:["Allah'ım, {ona} verdiğin nimeti bereketli kıl ve hayra vesile eyle."]},
+ sukur:{ad:"şükür",rx:/sukur|sukret|tesekkur|cok sukur|kazandim|gecti cok/,a:["hamd"],d:["Allah'ım, bütün nimetlerin için hamd de şükür de sanadır."]},
+ dunya:{ad:"zorda olan herkes",rx:/deprem|savas|filistin|gazze|\bsel\b|afet|yangin|vatan|ulkem|milletim|mazlum|dunya baris/,a:["tevekkul"],d:["Allah'ım, bizden ve bütün mazlumlardan belayı kaldır.","Allah'ım, üzerimize barış ve güven indir."]},
+ hayvan:{ad:"hayvan dostun",rx:/kedi|kopegi|kopek|kusum\b|kuzu|\binegi|\binek|hayvan(?!c)/,a:["tevekkul"],d:["Allah'ım, bu hayvana lütfunla ve merhametinle muamele et."]},
+ basari:{ad:"başarı",rx:/basari|basar|proje|oyunum|uygulama|\bmac[iı]?\b|turnuva|hayal|hedef|kanal|video|\bsite/,a:["tevfik"],d:["Allah'ım, {onu} sevdiğin ve razı olduğun işlerde başarılı kıl, çabasına bereket ver."]},
+ genel:{ad:"hayırlısı",rx:/$^/,a:["tevfik"],d:["Allah'ım, {onun} için hayırlıysa bu isteğini gerçekleştir.","Allah'ım, {ona} sağlık, huzur ve güzel bir son nasip et."]}
 };
 const NE={genel:"Yazdığımdan anla",sifa:"Şifa",ticaret:"Rızık ve bereket",sinav:"Sınav",yol:"Yolculuk",huzur:"Huzur",is:"Hayırlı iş",aile:"Aile ve yuva",nazar:"Nazar ve korunma",vefat:"Vefat eden için"};
 const sade=s=>s.toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g,c=>'cgiosuaiu'['çğıöşüâîû'.indexOf(c)]);
@@ -189,29 +199,27 @@ function anla(S){const ham=S.dert.toLocaleLowerCase('tr')+' ',m=sade(ham),kisile
  const olu=var_('vefat')||S.ne==='vefat';if(olu)bulunan=['vefat',...bulunan.filter(k=>['huzur','tovbe','yalniz'].includes(k))];
  if(S.ne!=='genel'&&!bulunan.includes(S.ne)&&!(S.ne==='sifa'&&var_('ameliyat')))bulunan.unshift(S.ne);
  if(!bulunan.length)bulunan=['genel'];
- let kim=KIM[S.kim][1],c=KIM[S.kim][2]||S.cins;
- if(S.kim==='ben'&&kisiler.length){kim=kisiler.slice(0,3).map(x=>x.k).join(' ve ');c=kisiler.length>1?'p':kisiler[0].c||S.cins}
+ let kim=KIM[S.kim][1],c='';
+ if(S.kim==='ben'&&kisiler.length){kim=kisiler.slice(0,3).map(x=>x.k).join(' ve ');c=kisiler.length>1?'p':kisiler[0].c}
  else if(S.kim==='ben'&&olu)kim='sevdiği bir insan';
- if(bulunan.includes('dogum')&&c!=='p')c='f';
- return{kim,c,konular:bulunan.slice(0,3),olu,annebaba:/annesi|babası/.test(kim)&&!/anneannesi|babaannesi/.test(kim)}}
-let tur=0;
-function kur(S){const a=anla(S),z=ZAMIR[a.c],dol=s=>s.replace(/\{(\w+)\}/g,(_,k)=>k==='ondan'?(a.c==='p'?'onlardan':'ondan'):z[k]).replace(/هُمْ (?=ا)/g,'هُمُ '),de=(ar,tr,k)=>({ar:dol(ar),tr:dol(tr),k:k||'',ses:'tts'}),sec=l=>l[tur%l.length];tur++;
- const ad=S.ad.trim(),kisi=a.kim?`${S.kim==='biri'&&ad?'kulun':'bu kulunun '+a.kim}${ad?' '+ad:''}`:(ad?'kulun '+ad:'huzurunda sana yönelen bu kulun'),l=[D.besmele,D.hamd,D.salavat];
- l.push(de('اللَّهُمَّ إِنَّا رَفَعْنَا أَيْدِيَنَا إِلَيْكَ، نَدْعُوكَ '+(a.olu?z.olu:z.kul),`Allah'ım, ellerimizi sana açtık, ${a.olu?'ahirete göç eden, ':''}${kisi} için dua ediyoruz.`));
- const d=S.dert.trim().replace(/[.\s]+$/,'');
- if(d)l.push(de('اللَّهُمَّ إِنَّكَ تَعْلَمُ مَا فِي قُلُوبِنَا، فَاسْتَجِبْ لَنَا',`Allah'ım, kalbimizdekini sen bilirsin, bizi duy: “${d}”`));
- const gor=new Set(['hamd']);
- for(const k of a.konular){const o=KONU[k];o.a.forEach(q=>{if(!gor.has(q)){gor.add(q);l.push(D[q])}});o.d.forEach(q=>l.push(de(...q)))}
+  return{kim,c,konular:bulunan.slice(0,3),olu,annebaba:/annesi|babası/.test(kim)&&!/anneannesi|babaannesi/.test(kim)}}
+const HAVUZ=['usr','tevekkul','kalp','tevfik','hidayet','yunus'],HAVUZ_OLU=['tovbe','namaz','kalp','hidayet'];
+function kur(S){const a=anla(S),p=a.c==='p',z=p?{ona:'onlara',onu:'onları',onun:'onların',ondan:'onlardan'}:{ona:'ona',onu:'onu',onun:'onun',ondan:'ondan'},dol=t=>t.replace(/\{(\w+)\}/g,(_,k)=>z[k]);
+ const ad=S.ad.trim(),kisi=a.kim?`${S.kim==='biri'&&ad?'kulun':'bu kulunun '+a.kim}${ad?' '+ad:''}`:(ad?'kulun '+ad:'huzurunda sana yönelen bu kulun'),d=S.dert.trim().replace(/[.\s]+$/,'');
+ const l=[D.besmele,{...D.hamd,dua:`Allah'ım, ${a.olu?'ahirete göç eden ':''}${kisi} için ellerimizi sana açtık.`},{...D.salat,dua:d?`Kalbimizdekini sen bilirsin: “${d}”`:''}];
+ const gor=new Set(['hamd','rabbena','tekabbel']),yeni=()=>{const k=(a.olu?HAVUZ_OLU:HAVUZ).find(k=>!gor.has(k)&&D[k].k!==l[l.length-1].k);if(k)gor.add(k);return D[k]};
+ for(const k of a.konular){const o=KONU[k],y=o.a.filter(q=>!gor.has(q)),n=o.d.map(dol);y.forEach(q=>gor.add(q));
+  if(k==='nazar')y.forEach(q=>l.push({...D[q],dua:n[0]}));
+  else for(let i=0;i<Math.max(y.length,n.length);i++){const v=y[i]?D[y[i]]:yeni();if(v)l.push({...v,dua:n[i]||''});else l[l.length-1]={...l[l.length-1],dua:(l[l.length-1].dua+' '+n[i]).trim()}}}
  if(a.annebaba)l.push(D.anababa);
  if(!a.olu)l.push(D.rabbena);
- l.push(de(...sec([['رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ',"Rabbimiz, bizden kabul buyur. Şüphesiz her şeyi işiten, bilen sensin.",'Bakara 127\'deki dua'],['اللَّهُمَّ اسْتَجِبْ دُعَاءَنَا وَلَا تُخَيِّبْ رَجَاءَنَا',"Allah'ım, duamızı kabul et, umudumuzu boşa çıkarma."],['يَا أَرْحَمَ الرَّاحِمِينَ، ارْحَمْنَا وَاسْتَجِبْ لَنَا',"Ey merhametlilerin en merhametlisi, bize merhamet et, duamızı kabul et."]])));
- l.push({ar:'آمِينَ',tr:'Âmin.',k:'',ses:'tts',amin:1});
- FT.forEach((t,i)=>l.push({ar:AYET.fatiha[i].ar,s:AYET.fatiha[i].s,ok:FO[i],tr:t,k:'Fâtiha '+(i+1),fat:1}));return{l,a}}
+ l.push({...D.tekabbel,dua:'Allah\'ım, duamızı kabul et, umudumuzu boşa çıkarma.'},{ar:'آمِينَ',ok:'',tr:'Âmin.',k:'',amin:1});
+ FT.forEach((t,i)=>l.push({...AYET.fatiha[i],ok:FO[i],tr:t,k:'Fâtiha '+(i+1),fat:1}));return{l,a}}
 
 
 /* saklama */
 const oku=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch{return v}},yaz=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let S={ek:"giris",kim:"ben",ne:"genel",cins:"m",ad:"",dert:""},ses=oku("dua-ses",true),defter=oku("dua-defter",[]);
+let S={ek:"giris",kim:"ben",ne:"genel",ad:"",dert:""},ses=oku("dua-ses",true),defter=oku("dua-defter",[]);
 if(!Array.isArray(defter))defter=[];
 
 /* ---------- sahneler ---------- */
@@ -254,14 +262,14 @@ ${[-460,-270,-80,480,670,860].map(x=>`<path d="${kemer(x,150,48,210)}" fill="#c4
 <rect x="62" y="42" width="276" height="446" fill="#c4a263"/><rect x="68" y="48" width="264" height="440" fill="url(#${p}cini)"/><rect x="90" y="72" width="220" height="416" fill="#123243"/>
 <path d="${kemer(200,112,94,380)}" fill="#e2c383"/><path d="${kemer(200,121,87,370)}" fill="url(#${p}nis)"/>
 ${[[0,1],[1,.84],[2,.68]].map(([i,k])=>`<path d="${kemer(200,132+i*15,78*k,46)}" fill="none" stroke="#ffe9bd" stroke-opacity="${.5-i*.12}" stroke-width="2"/>`).join('')}
-<circle class="hale" cx="200" cy="300" r="190" fill="url(#${p}par)"/>
 <rect x="-900" y="482" width="2200" height="900" fill="url(#${p}hal)"/>
 ${[-3,-2,-1,0,1,2,3].map(i=>`<path d="M${200+i*150-62} 640C${200+i*150-62} 560 ${200+i*122-36} 520 ${200+i*118} 500 ${200+i*122+36} 520 ${200+i*150+62} 560 ${200+i*150+62} 640" fill="none" stroke="#d9a85a" stroke-opacity=".45" stroke-width="3"/>`).join('')}
+<!--H--><circle class="hale" cx="200" cy="300" r="190" fill="url(#${p}par)"/>
 <ellipse cx="200" cy="520" rx="230" ry="42" fill="url(#${p}par)" opacity=".7"/>
 <g transform="translate(200 524)">${kisi(p,1)}</g>
 ${kandil(40,176,1)}${kandil(360,176,1)}${kandil(-180,110,.9)}${kandil(580,110,.9)}
 ${Array.from({length:14},()=>`<circle class="toz" data-x="${r()*400}" data-y="${120+r()*380}" data-f="${r()*9}" r="${.8+r()*1.300}" fill="#ffe3a6"/>`).join('')}`}
-const svg=(kod,vb)=>`<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${kod}</svg>`;
+const svg=(kod,vb)=>kod.split("<!--H-->").map(k=>`<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${k}</svg>`).join("");
 class Sahne{constructor(kok,kod,vb){kok.innerHTML=svg(kod,vb);const q=c=>[...kok.querySelectorAll(c)];this.k=kok;this.e=q('.el');this.ko=q('.ko');this.ka=q('.ka');this.bas=q('.bas')[0];this.gov=q('.govde')[0];this.agiz=q('.agiz')[0];this.kan=q('.kandil');this.isik=q('.isik');this.toz=q('.toz');this.hale=q('.hale')[0];this.dal=q('.dal')[0];this.r=this.w=0;this.hr=this.hw=0;this.kon=0;this.dl=q('.dl');}
  ciz(t,dt){const z=(a,b)=>a+(b-a)*(AZ?1:1-Math.exp(-dt*1.900));this.r=z(this.r,this.hr);this.w=z(this.w,this.hw);if(AZ)t=0;
   const n=Math.sin(t*1.250),m=(a,b,c)=>{const x=a+(b-a)*this.r;return x+(c-x)*this.w};
@@ -277,20 +285,22 @@ class Sahne{constructor(kok,kod,vb){kok.innerHTML=svg(kod,vb);const q=c=>[...kok
   this.toz.forEach(c=>{const f=+c.dataset.f,y=+c.dataset.y-((t*5+f*40)%120);c.setAttribute('cx',(+c.dataset.x+Math.sin(t*.4+f)*14).toFixed(1));c.setAttribute('cy',y.toFixed(1));c.setAttribute('opacity',(.55*Math.sin(((t*5+f*40)%120)/120*Math.PI)).toFixed(2))})}}
 const AZ=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const g1=new Sahne($('#g1'),cami('a'),"50 196 300 304"),sahne=new Sahne($('#s'),cami('c'),"0 0 400 800");
-let son=0;const dongu=ms=>{const t=ms/1000,dt=Math.min(.05,t-son);son=t;if(S.ek==='giris')g1.ciz(t,dt);else sahne.ciz(t,dt);requestAnimationFrame(dongu)};requestAnimationFrame(dongu);
+let son=0;const dongu=ms=>{requestAnimationFrame(dongu);const t=ms/1000;if(t-son<.03)return;const dt=Math.min(.08,t-son);son=t;if(S.ek==='giris')g1.ciz(t,dt);else if(S.ek==='dua')sahne.ciz(t,dt)};requestAnimationFrame(dongu);
 
+/* geniş ekranda hoca solda büyük, yazı sağda */
+const GENIS=matchMedia('(min-width:900px),(orientation:landscape) and (min-width:640px)'),kadraj=()=>sahne.k.querySelectorAll('svg').forEach(v=>v.setAttribute('viewBox',GENIS.matches?'0 96 400 460':'0 64 400 800'));kadraj();GENIS.addEventListener('change',kadraj);
 /* ---------- gezinme ---------- */
 /* iPhone ana ekrandan açılınca sayfayı durum çubuğu kadar kısa verebiliyor: gerçek ekran boyunu kullan */
 const boy=()=>{const d=document.documentElement,yan=innerWidth>innerHeight,tam=yan?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height),f=tam-innerHeight;
  if(navigator.standalone&&f>0&&f<=100)d.style.setProperty('--h',tam+'px');else d.style.removeProperty('--h')};boy();addEventListener('resize',boy);addEventListener('pageshow',boy);
 function git(e){S.ek=e;document.documentElement.classList.toggle('koyu',e!=='giris');scrollTo(0,0);for(const s of['giris','dua','kart','defter'])$('#'+s).classList.toggle('ac',s===e);$('#sahne').classList.toggle('ac',e!=='giris');}
 function cipler(){const c=(o,s,f)=>Object.keys(o).filter(f).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===s}">${Array.isArray(o[k])?o[k][0]:o[k]}</button>`).join('');
- $('#kim').innerHTML=c(KIM,S.kim,()=>1);$('#ne').innerHTML=c(NE,S.ne,()=>1);$$('#cins button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.cins));anlat()}
-function anlat(){const p=$('#anladim'),a=anla(S);$('#cins').hidden=S.kim==='ben'&&!a.kim&&!document.querySelector('#giris details').open||!!KIM[S.kim][2]||a.c==='p'||S.kim==='ben'&&!!a.kim&&anla({...S,cins:'m'}).c===anla({...S,cins:'f'}).c;p.hidden=!S.dert.trim();if(p.hidden)return;p.textContent=`Anladığım: ${a.konular.map(k=>KONU[k].ad).join(', ')}. ${a.kim?'Senin '+({annesi:'annen','babası':'baban'}[a.kim]||'yakının'+(a.kim.includes(' ve ')||a.c==='p'?'lar':''))+' için.':'Senin için.'}`}
-$('#cins').onclick=e=>{const c=e.target.dataset.c;if(c){S.cins=c;cipler()}};
+ $('#kim').innerHTML=c(KIM,S.kim,()=>1);$('#ne').innerHTML=c(NE,S.ne,()=>1);anlat()}
+function anlat(){const p=$('#anladim'),a=anla(S);p.hidden=!S.dert.trim();if(p.hidden)return;p.textContent=`Anladığım: ${a.konular.map(k=>KONU[k].ad).join(', ')}. ${a.kim?'Senin '+({annesi:'annen','babası':'baban'}[a.kim]||'yakının'+(a.kim.includes(' ve ')||a.c==='p'?'lar':''))+' için.':'Senin için.'}`}
+
 $('#kim').onclick=e=>{const k=e.target.dataset.k;if(k){S.kim=k;cipler()}};$('#ne').onclick=e=>{const k=e.target.dataset.k;if(k){S.ne=k;cipler()}};
 $('#ad').oninput=e=>S.ad=e.target.value;$('#dert').oninput=e=>{S.dert=e.target.value;$('#uyari').hidden=true;anlat()};
-$('#giris details').ontoggle=()=>anlat();cipler();
+cipler();
 $$('[data-geri]').forEach(b=>b.onclick=()=>{kes();sahne.hr=sahne.hw=0;git('giris')});
 $$('[data-ev]').forEach(b=>b.onclick=()=>git('giris'));
 const sesYaz=()=>$$('.sesB').forEach(b=>{b.textContent=ses?'Ses açık':'Ses kapalı';b.setAttribute('aria-label',ses?'Ses açık, kapatmak için dokun':'Ses kapalı, açmak için dokun')});sesYaz();
@@ -302,26 +312,28 @@ function kontrol(){const m=sade(S.dert);
  if(/gebersin|olsun gitsin|belasini ver|kahrol|kahret|beddua|surunsun|olmesini isti|cezasini cek/.test(m))return'Burada beddua edilmez. İstersen o kişinin ıslahı, senin de içinin rahatlaması için dua edelim. Niyetini öyle yaz.';
  return''}
 let adim=[],son_=null,no=0,sayac=0,jeton=0,bekle=false,uyku=null;
-/* cümle kaydının dosya adı: metnin FNV-1a özeti */
-const ozet=t=>{let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(16).padStart(8,'0')},parca=q=>q.s||[[ozet(q.ar),0]];
-const ses_=new Audio();ses_.preload='auto';let onden=null,sesHata=0;const url=n=>typeof n==='string'?`ses/${n}.mp3`:`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${n}.mp3`;
+const ses_=new Audio();ses_.preload='auto';let onden=null,sesHata=0;const url=n=>`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${n}.mp3`;
 const kes=()=>{jeton++;clearTimeout(sayac);ses_.onplaying=ses_.onended=ses_.onerror=ses_.onloadedmetadata=null;ses_.pause();if(sahne)sahne.kon=0};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const sureHesap=a=>2200+a.tr.length*62+(a.ok?a.ok.length*45:a.ar?a.ar.length*22:0);
+const sureHesap=a=>2000+(a.tr+(a.dua||'')).length*58+(a.ok||'').length*35;
+/* uzun ayet + dua ekrana sığmıyorsa yazıyı kademe kademe küçült */
+function sigdir(y){const k=document.createElement('div');k.className='kap';k.append(...y.childNodes);y.append(k);let z=1;const tas=()=>y.scrollHeight>y.clientHeight+1;
+ while(tas()&&z>.8)k.style.zoom=z-=.05;if(tas())k.querySelector('.oku')?.remove();while(tas()&&z>.6)k.style.zoom=z-=.05}
 function oynat(){kes();const a=adim[no],y=$('#yazi'),j=jeton;$('#dur').textContent=bekle?'Devam et':'Duraklat';
- y.classList.add('g');setTimeout(()=>{if(j!==jeton)return;y.innerHTML=(a.ar?`<p class="arap ${a.ar.length>110?'uzun':''}" lang="ar">${a.ar}</p>${a.ok?`<p class="oku">${a.ok}</p>`:''}`:'')+`<p class="tr">${esc(a.tr)}</p>`+(a.k?`<p class="kay">${a.k}</p>`:'');y.scrollTop=0;y.classList.remove('g')},AZ?0:260);
+ y.classList.add('g');setTimeout(()=>{if(j!==jeton)return;y.innerHTML=(a.ar?`<p class="arap ${a.ar.length>110?'uzun':''}" lang="ar">${a.ar}</p>${a.ok?`<p class="oku">${a.ok}</p>`:''}`:'')+`<p class="tr">${esc(a.tr)}</p>`+(a.k?`<p class="kay">${a.k}</p>`:'')+(a.dua?`<p class="dua">${esc(a.dua)}</p>`:'');sigdir(y);y.scrollTop=0;y.classList.remove('g')},AZ?0:260);
  $('#cub').style.width=(no+1)/adim.length*100+'%';
  sahne.hw=a.amin?1:0;sahne.hr=a.fat?.35:1;if(bekle)return;
  const bit=ek=>{if(j!==jeton)return;sahne.kon=0;clearTimeout(sayac);sayac=setTimeout(()=>{if(j===jeton)sonraki()},ek)};
  const sz=sureHesap(a);
+ if(a.amin){bit(2600);return}
  if(!ses){sahne.kon=1;bit(sz);return}
- {const P=parca(a);let i=0;const cal=()=>{const[n,bas]=P[i];let basladi=0;clearTimeout(sayac);
+ {const P=a.s,bas0=performance.now();let i=0;const cal=()=>{const[n,bas]=P[i];let basladi=0;clearTimeout(sayac);
    ses_.src=url(n)+(bas?'#t='+bas:'');ses_.onloadedmetadata=()=>{if(bas&&ses_.duration<bas+.8)ses_.currentTime=0;else if(bas&&ses_.currentTime<bas-.3)try{ses_.currentTime=bas}catch{}};
    ses_.onplaying=()=>{if(j!==jeton)return;basladi=1;sesHata=0;sahne.kon=1;clearTimeout(sayac);sayac=setTimeout(()=>bit(0),60000)};
-   ses_.onended=()=>{if(j!==jeton)return;if(++i<P.length)cal();else bit(a.amin?1800:a.s?350:500)};
-   const yok=()=>{if(j!==jeton||basladi)return;basladi=1;sesHata++;ses_.onplaying=null;ses_.pause();if(!$('#yazi .hata'))$('#yazi').insertAdjacentHTML('beforeend','<p class="kay hata">Ses yüklenemedi, internetini kontrol et.</p>');bit(sz)};
+   ses_.onended=()=>{if(j!==jeton)return;if(++i<P.length)cal();else bit(Math.max(300,Math.min(1600,1200+(a.tr+(a.dua||'')).length*42-(performance.now()-bas0))))};
+   const yok=()=>{if(j!==jeton||basladi)return;basladi=1;sesHata++;ses_.onplaying=null;ses_.pause();if(!$('#yazi .hata'))($('#yazi .kap')||$('#yazi')).insertAdjacentHTML('beforeend','<p class="kay hata">Ses yüklenemedi, internetini kontrol et.</p>');bit(sz)};
    ses_.onerror=yok;sayac=setTimeout(yok,sesHata?3000:8000);ses_.play().catch(e=>{if(e.name!=='AbortError')yok()});
-   const sr=P[i+1]||adim[no+1]&&parca(adim[no+1])[0];if(sr&&!sesHata){onden=new Audio();onden.preload='auto';onden.src=url(sr[0])}};cal()}}
+   const sr=P[i+1]||adim.slice(no+1).find(q=>q.s)?.s[0];if(sr&&!sesHata){onden=new Audio();onden.preload='auto';onden.src=url(sr[0])}};cal()}}
 function sonraki(){if(no<adim.length-1){no++;oynat()}else bitir()}
 $('#basla').onclick=()=>{const u=kontrol();if(u){$('#uyari').innerHTML=u;$('#uyari').hidden=false;$('#uyari').scrollIntoView({block:'center'});return}
  document.activeElement?.blur();son_=kur(S);adim=son_.l;no=0;bekle=false;sesHata=0;git('dua');oynat();navigator.wakeLock?.request('screen').then(w=>uyku=w).catch(()=>{})};
@@ -350,10 +362,15 @@ async function kartCiz(){const c=document.createElement('canvas');c.width=1080;c
  y=sar(a.k,'500 $px system-ui,sans-serif',28,0,y,ink);
  sar('Allah kabul etsin','600 $px Spectral,Georgia,serif',40,0,1205,vur);
  $('#resim').src=c.toDataURL('image/png');dosya=null;c.toBlob(b=>{if(b)dosya=new File([b],'dua-karti.png',{type:'image/png'})});
- $('#paylas').hidden=!navigator.share}
+ $('#paylas').hidden=!navigator.share;const pc=matchMedia('(hover:hover) and (pointer:fine)').matches;$('#indir').hidden=!pc;$('#indir').href=$('#resim').src;not(pc?'':'Resmi kaydetmek için üstüne basılı tut.')}
 const not=t=>$('#kartN').textContent=t;
 $('#paylas').onclick=async()=>{try{await navigator.share(dosya&&navigator.canShare?.({files:[dosya]})?{files:[dosya],text:kartYazi}:{text:kartYazi})}catch(e){if(e.name!=='AbortError')not('Burada paylaşım açılmadı. Resme basılı tutup kaydedebilir ya da yazıyı kopyalayabilirsin.')}};
 $('#kopya').onclick=async()=>{try{await navigator.clipboard.writeText(kartYazi);not('Yazı kopyalandı.')}catch{not('Kopyalanamadı. Resme basılı tutup kaydedebilirsin.')}};
+/* klavye: Enter başlatır, boşluk duraklatır, sağ ok ilerletir, Esc geri döner */
+addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='dert'&&!e.shiftKey&&matchMedia('(pointer:fine)').matches){e.preventDefault();$('#basla').click()}
+ else if(e.key==='Escape'&&S.ek!=='giris')$(`#${S.ek} .ust button`).click();
+ else if(S.ek==='dua'&&e.target.tagName!=='BUTTON'&&e.key===' '){e.preventDefault();$('#dur').click()}
+ else if(S.ek==='dua'&&e.key==='ArrowRight')$('#ileri').click()});
 /* defter */
 function listele(){$('#liste').replaceChildren(...(defter.length?defter.map((d,i)=>{const l=document.createElement('li'),m=document.createElement('div'),b=document.createElement('button');m.textContent=`${d.ad}, ${d.ne}, ${new Date(d.t).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})}`;b.textContent='Sil';b.onclick=()=>{defter.splice(i,1);yaz('dua-defter',defter);listele()};l.append(m,b);return l}):[Object.assign(document.createElement('li'),{textContent:'Henüz dua yok. İlkini bir sevdiğin için ettir.'})]))}
 $('#defterBtn').onclick=()=>{listele();git('defter')};
