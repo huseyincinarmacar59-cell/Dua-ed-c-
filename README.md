@@ -1,6 +1,6 @@
 # Dua
 
-Hoca Efendi ya da Nur Dede, seçtiğin kişi ve niyet için dua eder. Yazdığın niyetten kişiyi ve konuyu anlar, Arapça duayı ona göre kurar. Türkçe altyazılı, sesli ve sessiz modlu, tek dosyalık web uygulaması.
+Hoca Efendi, seçtiğin kişi ve niyet için dua eder. Yazdığın niyetten kişiyi ve konuyu anlar, Arapça duayı ona göre kurar. Türkçe altyazılı, sesli ve sessiz modlu, tek dosyalık web uygulaması.
 
 - Uygulama: `index.html`
 - Dua defteri yalnızca kullanan kişinin telefonunda saklanır.
